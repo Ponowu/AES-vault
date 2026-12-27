@@ -1,0 +1,59 @@
+:root{
+  --bg1:#effcf6; --bg2:#d9f7e8; --card:#ffffffcc; --ink:#0d3b2c; --muted:#4f7566;
+  --mint:#34d399; --mint-d:#10b981; --mint-l:#c8f5df; --line:#cfeee0;
+  --ok:#0f9d6a; --bad:#d6455d; --warn:#b7791f;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg1:#08201a; --bg2:#0b2e24; --card:#0f3329cc; --ink:#e6fff4; --muted:#8fc4ae; --line:#1d5642; --mint-l:#14493a;}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent),linear-gradient(160deg,var(--bg1),var(--bg2));}
+.shell{max-width:620px;margin:0 auto;padding:40px 18px 28px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--mint),var(--mint-d));box-shadow:0 8px 20px -6px var(--mint-d)}
+h1{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.tabs{position:sticky;top:10px;z-index:5;display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--mint-l);margin-bottom:16px}
+.tab{flex:1;border:0;padding:10px;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px #0a3d2b22}
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:22px;
+  display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px -22px #0a3d2b55}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 14px;text-align:center;cursor:pointer;
+  border:2px dashed var(--mint);border-radius:16px;background:var(--mint-l);transition:.2s}
+.drop:hover,.drop.over{background:var(--bg2);transform:translateY(-1px)}
+.drop input{display:none}
+.drop span{color:var(--muted);font-size:.88rem;word-break:break-all}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.field small{font-weight:400;color:var(--muted)}
+input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg1);color:var(--ink);font:inherit;outline:none}
+input[type=text]{font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+input:focus{border-color:var(--mint);box-shadow:0 0 0 4px #34d39933}
+input[type=file]{font-size:.85rem;color:var(--muted)}
+.pw{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:0 14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.check input{margin-top:4px;accent-color:var(--mint-d)}
+.primary{border:0;border-radius:14px;padding:14px;font-weight:700;color:#04291d;
+  background:linear-gradient(135deg,var(--mint),#6ee7b7);box-shadow:0 10px 22px -10px var(--mint-d);transition:.2s}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.primary:disabled{opacity:.6;cursor:wait}
+.out{border-radius:14px;padding:16px;background:var(--bg1);border:1px solid var(--line);font-size:.9rem;display:flex;flex-direction:column;gap:10px}
+.out code{font:.78rem ui-monospace,Consolas,monospace;word-break:break-all;background:var(--mint-l);padding:8px 10px;border-radius:8px;display:block}
+.status{font-weight:700;font-size:1rem;display:flex;gap:8px;align-items:center}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1;min-width:150px;padding:10px;border-radius:12px;border:1px solid var(--mint);background:transparent;color:var(--ink);font-weight:600}
+.row button:hover{background:var(--mint-l)}
+footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.78rem}
+
+/* v2: tab navigation + upload feedback */
+.card{scroll-margin-top:84px}
+.card.enter{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.drop.has-file{border-style:solid;box-shadow:inset 0 0 0 2px var(--mint)}
+.drop.has-file b::before{content:"\2714  ";color:var(--ok)}
+.drop.has-file span{color:var(--ink);font-weight:600}

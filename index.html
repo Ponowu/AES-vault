@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AES Vault File Encryption &amp; Hash Verification</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <div>
+      <h1>AES Vault</h1>
+      <p>AES-256-CBC encryption + SHA-256 integrity verification</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="enc" role="tab">Encrypt</button>
+    <button class="tab" data-tab="dec" role="tab">Decrypt &amp; Verify</button>
+    <button class="tab" data-tab="hash" role="tab">Hash</button>
+  </nav>
+
+  <section class="card" id="enc">
+    <label class="drop"><input type="file" id="enc-file"><b id="enc-title">Drop a file here</b><span id="enc-name">or click to browse</span></label>
+    <label class="field">Password
+      <div class="pw"><input type="password" id="enc-pw" placeholder="Choose a strong password" autocomplete="new-password"><button type="button" class="ghost" data-eye="enc-pw">Show</button></div>
+    </label>
+    <button class="primary" id="enc-go">Encrypt file</button>
+    <div class="out" id="enc-out" hidden></div>
+  </section>
+
+  <section class="card" id="dec" hidden>
+    <label class="drop"><input type="file" id="dec-file"><b id="dec-title">Select an encrypted file (.enc)</b><span id="dec-name">or drop it here</span></label>
+    <label class="field">Password
+      <div class="pw"><input type="password" id="dec-pw" placeholder="Password used to encrypt" autocomplete="off"><button type="button" class="ghost" data-eye="dec-pw">Show</button></div>
+    </label>
+    <label class="field">Reference hash <small>(upload the .sha256 file or paste the digest)</small>
+      <input type="file" id="dec-hashfile" accept=".sha256,.txt">
+      <input type="text" id="dec-hash" placeholder="64-character SHA-256 digest" spellcheck="false">
+    </label>
+    <label class="check"><input type="checkbox" id="dec-tamper"> Simulate an attacker: flip one bit of the ciphertext before decrypting</label>
+    <button class="primary" id="dec-go">Decrypt &amp; verify</button>
+    <div class="out" id="dec-out" hidden></div>
+  </section>
+
+  <section class="card" id="hash" hidden>
+    <label class="drop"><input type="file" id="hash-file"><b id="hash-title">Choose any file</b><span id="hash-name">to compute its SHA-256 fingerprint</span></label>
+    <label class="field">Expected hash <small>(optional)</small>
+      <input type="text" id="hash-exp" placeholder="Paste a digest to compare" spellcheck="false">
+    </label>
+    <button class="primary" id="hash-go">Compute SHA-256</button>
+    <div class="out" id="hash-out" hidden></div>
+  </section>
+
+  <footer>
+Nuate's Prototype  </footer>
+</main>
+<script src="app.js?v=2"></script>
+</body>
+</html>
